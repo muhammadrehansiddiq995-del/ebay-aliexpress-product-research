@@ -31,7 +31,7 @@ import re
 from dataclasses import dataclass, field
 from typing import Any, Dict, List, Optional, Tuple
 
-from utils import extract_numbers, get_logger, normalize_title, token_set_ratio
+from utils import get_logger, normalize_title, token_set_ratio
 
 logger = get_logger("matcher")
 
@@ -46,6 +46,8 @@ class MatchResult:
     image_similarity: Optional[float] = None
     specification_similarity: float = 0.0
     dimensions_quantity_score: float = 0.0
+    quantity_score: Optional[float] = None
+    dimensions_score: Optional[float] = None
     model_identifier_score: float = 0.0
     matched_attributes: List[str] = field(default_factory=list)
     differences: List[str] = field(default_factory=list)
@@ -294,56 +296,60 @@ class ProductMatcher:
         ebay_quantity: Optional[int],
         result: MatchResult,
     ) -> float:
-        """Score dimension & quantity agreement (0-100)."""
-        score = 0.0
-        components = 0
+        """Score dimension & quantity agreement (0-100).
 
-        # Quantity.
+        Also records distinct ``quantity_score`` and ``dimensions_score`` on
+        ``result`` so the report can show each honestly. The combined value
+        (returned) additionally folds in a capacity/rating check.
+        """
+        parts: List[float] = []
+
+        # --- Quantity --------------------------------------------------------
         qty_e = ebay_quantity if ebay_quantity is not None else extract_quantity(ebay_title)
         qty_a = extract_quantity(ali_title)
         if qty_e is not None or qty_a is not None:
-            components += 1
             if qty_e is not None and qty_a is not None:
                 if qty_e == qty_a:
-                    score += 100
+                    result.quantity_score = 100.0
                     result.matched_attributes.append(f"quantity={qty_e}")
                 else:
+                    result.quantity_score = 0.0
                     result.differences.append(
                         f"quantity mismatch: eBay {qty_e} vs AliExpress {qty_a}"
                     )
             else:
                 # Only one side declares quantity – neutral partial credit.
-                score += 50
+                result.quantity_score = 50.0
+            parts.append(result.quantity_score)
 
-        # Dimensions.
+        # --- Dimensions ------------------------------------------------------
         dims_e = extract_dimensions(ebay_title)
         dims_a = extract_dimensions(ali_title)
         if dims_e and dims_a:
-            components += 1
             nums_e = {round(v, 1) for v, _ in dims_e}
             nums_a = {round(v, 1) for v, _ in dims_a}
             if nums_e & nums_a:
-                score += 100
+                result.dimensions_score = 100.0
                 result.matched_attributes.append("dimensions")
             else:
-                score += 30
+                result.dimensions_score = 30.0
                 result.differences.append("dimensions differ")
+            parts.append(result.dimensions_score)
 
-        # Capacity / rating.
+        # --- Capacity / rating (folded into combined score only) -------------
         cap_e = extract_capacity(ebay_title)
         cap_a = extract_capacity(ali_title)
         if cap_e and cap_a:
-            components += 1
             if {v for v, _ in cap_e} & {v for v, _ in cap_a}:
-                score += 100
+                parts.append(100.0)
                 result.matched_attributes.append("capacity")
             else:
-                score += 30
+                parts.append(30.0)
                 result.differences.append("capacity differs")
 
-        if components == 0:
+        if not parts:
             return 50.0  # neutral when neither side declares specifics
-        return round(score / components, 1)
+        return round(sum(parts) / len(parts), 1)
 
     def _model_score(
         self, ebay_title: str, ali_title: str, result: MatchResult
@@ -352,7 +358,9 @@ class ProductMatcher:
         models_e = set(extract_models(ebay_title))
         models_a = set(extract_models(ali_title))
         if not models_e and not models_a:
-            return 60.0  # generic product – model not applicable, mild credit
+            # Generic product with no model on either side: a missing model is
+            # not evidence against a match, so give strong (not full) credit.
+            return 75.0
         if models_e & models_a:
             result.matched_attributes.append(
                 "model=" + ",".join(sorted(models_e & models_a))

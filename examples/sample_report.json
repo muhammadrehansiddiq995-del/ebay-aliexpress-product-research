@@ -53,6 +53,8 @@
         "image_compared": true,
         "specification_similarity": 85.0,
         "dimensions_quantity_score": 100.0,
+        "quantity_score": 100.0,
+        "dimensions_score": 100.0,
         "matched_attributes": [
           "quantity=1",
           "material",
@@ -146,6 +148,8 @@
         "image_compared": true,
         "specification_similarity": 82.0,
         "dimensions_quantity_score": 100.0,
+        "quantity_score": 100.0,
+        "dimensions_score": 100.0,
         "matched_attributes": [
           "quantity=1",
           "material",
@@ -239,6 +243,8 @@
         "image_compared": true,
         "specification_similarity": 87.0,
         "dimensions_quantity_score": 100.0,
+        "quantity_score": 100.0,
+        "dimensions_score": 100.0,
         "matched_attributes": [
           "quantity=1",
           "material",

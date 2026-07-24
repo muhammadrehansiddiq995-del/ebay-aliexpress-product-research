@@ -178,6 +178,7 @@ pair with the report rows.
 | Symptom | Fix |
 |---|---|
 | `Playwright is not installed` | `pip install playwright` then `playwright install chromium` |
+| `Executable doesn't exist at …` (browser version mismatch) | Re-run `playwright install chromium`, or set `browser.executable_path` in `config.yaml` (or the `CHROMIUM_EXECUTABLE_PATH` env var) to an existing Chrome/Chromium binary |
 | Browser doesn't open | Ensure `browser.headless: false`; check the venv is active |
 | "ANTI-BOT / CAPTCHA CHALLENGE DETECTED" | Solve it in the window, press ENTER. Increase `request_delay_seconds`, lower `maximum_pages_per_search`, and avoid frequent runs |
 | No products accepted | Widen the price band, set `minimum_profit_margin: 0`, or lower `minimum_net_profit`; check `data/output/research.log` and screenshots |

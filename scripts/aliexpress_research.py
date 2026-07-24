@@ -259,6 +259,7 @@ class AliExpressResearcher:
             "img[class*='magnifier'], img.detail-gallery-image, "
             "div[class*='image-view'] img", "src"
         )
+        product.specifications = self._read_specifications()
 
         self._compute_landed_cost(product)
         return product
@@ -434,6 +435,46 @@ class AliExpressResearcher:
 
     def _read_ship_from(self) -> Optional[str]:
         return self.browser.text_of("div[class*='ship-from'] span, div[class*='shipFrom']")
+
+    def _read_specifications(self, limit: int = 40) -> Dict[str, str]:
+        """Read the product specifications / attributes table.
+
+        AliExpress renders specs as key/value rows (``.specification--prop``)
+        or a plain ``<li>``-style attribute list. Both layouts are handled and
+        any that cannot be parsed are simply skipped (never fabricated).
+        """
+        specs: Dict[str, str] = {}
+        rows = self.browser.query_all(
+            "div[class*='specification--prop'], div[class*='specification'] li, "
+            "ul[class*='specification'] li, div[class*='product-property']"
+        )
+        for row in rows:
+            try:
+                key = None
+                value = None
+                key_el = row.query_selector(
+                    "[class*='title'], [class*='name'], .property-title"
+                )
+                val_el = row.query_selector(
+                    "[class*='desc'], [class*='value'], .property-desc"
+                )
+                if key_el:
+                    key = (key_el.inner_text() or "").strip()
+                if val_el:
+                    value = (val_el.inner_text() or "").strip()
+                if not key or not value:
+                    # Fallback: "Key: Value" style single cell.
+                    text = (row.inner_text() or "").strip()
+                    if ":" in text:
+                        key, _, value = text.partition(":")
+                        key, value = key.strip(), value.strip()
+                if key and value:
+                    specs[key] = value
+                if len(specs) >= limit:
+                    break
+            except Exception:
+                continue
+        return specs
 
     # ------------------------------------------------------------------
     # Landed cost

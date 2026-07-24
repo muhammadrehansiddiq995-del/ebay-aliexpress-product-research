@@ -91,6 +91,8 @@ def _demo_record(
             "image_compared": True,
             "specification_similarity": round(match_score - 8, 1),
             "dimensions_quantity_score": 100.0,
+            "quantity_score": 100.0,
+            "dimensions_score": 100.0,
             "matched_attributes": ["quantity=1", "material", "capacity"],
             "differences": [],
             "exact_same_product": match_score >= 90,

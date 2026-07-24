@@ -187,10 +187,21 @@ class ResearchOrchestrator:
         ali: AliExpressResearcher,
     ) -> Optional[Dict[str, Any]]:
         """Run one eBay listing through the full evaluation pipeline."""
-        # Early demand gate.
+        # Early demand gate: reject the whole market if recent sales are known
+        # and fall below the configured minimum.
         recent = snapshot.recent_sold_listings
         if self.min_sales and recent is not None and recent < self.min_sales:
-            logger.debug("Skipping '%s': below min sales", listing.title)
+            logger.info(
+                "Rejecting '%s': recent sales %s below minimum %s",
+                listing.title[:50], recent, self.min_sales,
+            )
+            return self._build_record(
+                listing, snapshot, None, None, None, None, None,
+                accepted=False,
+                reason=(
+                    f"Recent sales ({recent}) below minimum ({self.min_sales})."
+                ),
+            )
 
         ebay_quantity = extract_quantity(listing.title)
         target_qty = ebay_quantity or 1
@@ -470,6 +481,18 @@ def main(argv: Optional[List[str]] = None) -> int:
         return 0
 
     orchestrator = ResearchOrchestrator(config)
+    if args.resume:
+        logger.info(
+            "Resuming previous session: %d already accepted, %d processed.",
+            len(orchestrator.state.accepted_products),
+            len(orchestrator.state.processed_ebay_ids),
+        )
+    else:
+        # Default is a fresh run; --resume is required to continue prior state.
+        if orchestrator.state.processed_ebay_ids or orchestrator.state.accepted_products:
+            logger.info("Clearing prior session state (pass --resume to continue it).")
+        orchestrator.state.reset()
+        orchestrator.state.started_at = datetime.utcnow().isoformat()
     if args.fresh:
         orchestrator.state.reset()
         logger.info("Session state cleared (--fresh).")

@@ -16,6 +16,7 @@ actually requested.
 
 from __future__ import annotations
 
+import os
 import time
 from contextlib import contextmanager
 from pathlib import Path
@@ -84,6 +85,13 @@ class BrowserManager:
         self.screenshot_dir: Path = Path(
             output_cfg.get("screenshot_dir", "data/screenshots")
         )
+        # Optional explicit Chromium binary. Falls back to auto-detection so a
+        # pre-installed browser (e.g. PLAYWRIGHT_BROWSERS_PATH) can be reused
+        # without running `playwright install`.
+        self.executable_path: Optional[str] = (
+            browser_cfg.get("executable_path")
+            or os.environ.get("CHROMIUM_EXECUTABLE_PATH")
+        )
 
         self._playwright = None
         self._context = None  # persistent BrowserContext
@@ -105,18 +113,30 @@ class BrowserManager:
         ensure_dir(self.profile_dir)
         ensure_dir(self.screenshot_dir)
 
-        logger.info("Launching Chromium (headless=%s)…", self.headless)
+        executable = self.executable_path or self._autodetect_chromium()
+        logger.info(
+            "Launching Chromium (headless=%s%s)…",
+            self.headless,
+            f", executable={executable}" if executable else "",
+        )
         self._playwright = sync_playwright().start()
-        self._context = self._playwright.chromium.launch_persistent_context(
-            user_data_dir=str(self.profile_dir),
-            headless=self.headless,
-            viewport={"width": 1440, "height": 900},
-            locale="en-US",
-            args=[
+        launch_kwargs: Dict[str, Any] = {
+            "user_data_dir": str(self.profile_dir),
+            "headless": self.headless,
+            "viewport": {"width": 1440, "height": 900},
+            "locale": "en-US",
+            "args": [
                 "--disable-blink-features=AutomationControlled",
                 "--no-sandbox",
                 "--disable-dev-shm-usage",
             ],
+        }
+        if executable:
+            # Using an explicit binary avoids version-mismatch errors and skips
+            # the need for `playwright install` when a browser is pre-installed.
+            launch_kwargs["executable_path"] = executable
+        self._context = self._playwright.chromium.launch_persistent_context(
+            **launch_kwargs
         )
         self._context.set_default_navigation_timeout(self.nav_timeout_ms)
         self.page = (
@@ -125,6 +145,32 @@ class BrowserManager:
             else self._context.new_page()
         )
         logger.info("Browser ready. Profile: %s", self.profile_dir)
+
+    @staticmethod
+    def _autodetect_chromium() -> Optional[str]:
+        """Best-effort discovery of a pre-installed Chromium binary.
+
+        Looks under ``PLAYWRIGHT_BROWSERS_PATH`` (and a couple of common
+        locations) for a ``chrome``/``chrome.exe`` executable. Returns ``None``
+        when nothing is found, in which case Playwright uses its own managed
+        browser (requiring ``playwright install``).
+        """
+        base = os.environ.get("PLAYWRIGHT_BROWSERS_PATH")
+        search_roots: List[Path] = []
+        if base:
+            search_roots.append(Path(base))
+        for root in search_roots:
+            if not root.exists():
+                continue
+            # Prefer the full chromium build over the headless shell so both
+            # headed and headless modes work from one binary.
+            candidates = sorted(root.glob("chromium-*/chrome-linux/chrome"))
+            candidates += sorted(root.glob("chromium-*/chrome-win/chrome.exe"))
+            candidates += sorted(root.glob("chromium-*/chrome-mac/Chromium.app/Contents/MacOS/Chromium"))
+            for candidate in candidates:
+                if candidate.exists():
+                    return str(candidate)
+        return None
 
     def close(self) -> None:
         """Close the browser context and stop Playwright."""

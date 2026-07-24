@@ -41,6 +41,11 @@ browser:
   maximum_pages_per_search: 5
   profile_dir: "data/browser_profile"        # persistent profile (login reused)
   navigation_timeout_seconds: 45
+  # executable_path: ""                       # optional: path to a Chromium/Chrome
+                                              # binary. Leave blank to use the one
+                                              # from `playwright install chromium`.
+                                              # Auto-detects a pre-installed browser
+                                              # under PLAYWRIGHT_BROWSERS_PATH if set.
 
 filters:
   exclude_branded_products: true
