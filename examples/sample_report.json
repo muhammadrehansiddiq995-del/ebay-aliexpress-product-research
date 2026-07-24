@@ -1,0 +1,291 @@
+{
+  "meta": {
+    "research_date": "2026-07-24",
+    "ebay_marketplace": "United States",
+    "aliexpress_delivery_country": "United States",
+    "products_analysed": 3,
+    "products_accepted": 3,
+    "demo": true
+  },
+  "products": [
+    {
+      "product_name": "stainless steel collapsible pet travel bowl",
+      "category": "Pet Supplies",
+      "accepted": true,
+      "decision": "Recommended",
+      "decision_reason": "DEMO: meets profit, match and risk criteria (sample).",
+      "suggested_price": 26.24,
+      "ebay": {
+        "title": "Collapsible Stainless Steel Pet Travel Bowl Dog Cat Water Feeder",
+        "url": "https://www.ebay.com/sch/i.html?_nkw=collapsible+pet+travel+bowl",
+        "price": 24.99,
+        "shipping_cost": 0.0,
+        "total_price": 24.99,
+        "number_sold": 180,
+        "recent_sold_listings": 180,
+        "active_listings": 210,
+        "estimated_competitors": 210,
+        "sell_through_rate": 85.7,
+        "sell_through_class": "Excellent",
+        "average_sold_price": 23.5,
+        "seller_feedback": 5000,
+        "delivery_estimate": "3-5 business days"
+      },
+      "aliexpress": {
+        "title": "Collapsible Stainless Steel Portable Pet Travel Bowl Foldable",
+        "url": "https://www.aliexpress.com/wholesale?SearchText=collapsible+pet+travel+bowl",
+        "choice_badge": true,
+        "selected_variant": "Silver / Large 500ml",
+        "variant_price": 5.2,
+        "shipping_cost": 0.0,
+        "landed_cost": 5.3,
+        "units_sold": 3000,
+        "rating": 4.8,
+        "review_count": 920,
+        "store_rating": "97.5% positive",
+        "delivery_estimate": "10-15 days"
+      },
+      "match": {
+        "match_score": 93.0,
+        "classification": "Exact match",
+        "title_similarity": 88.0,
+        "image_similarity": 91.0,
+        "image_compared": true,
+        "specification_similarity": 85.0,
+        "dimensions_quantity_score": 100.0,
+        "matched_attributes": [
+          "quantity=1",
+          "material",
+          "capacity"
+        ],
+        "differences": [],
+        "exact_same_product": true
+      },
+      "profit": {
+        "ebay_selling_price": 24.99,
+        "landed_cost": 5.3,
+        "ebay_fee": 3.75,
+        "promoted_listing_cost": 0.75,
+        "payment_conversion_cost": 0.5,
+        "return_allowance": 1.25,
+        "miscellaneous_cost": 1.0,
+        "net_profit": 11.68,
+        "profit_margin": 46.7,
+        "roi": 220.4,
+        "is_profitable": true,
+        "estimated": true
+      },
+      "risk": {
+        "rejected": false,
+        "reasons": [],
+        "flags": [],
+        "trademark_risk": "Low",
+        "safety_risk": "Low",
+        "return_risk": "Low",
+        "shipping_risk": "Medium",
+        "other_concerns": [
+          "DEMO record – illustrative only"
+        ]
+      },
+      "opportunity": {
+        "total": 88.5,
+        "classification": "Excellent opportunity"
+      },
+      "evidence": {
+        "research_date": "2026-07-24",
+        "ebay_url": "https://www.ebay.com/sch/i.html?_nkw=collapsible+pet+travel+bowl",
+        "aliexpress_url": "https://www.aliexpress.com/wholesale?SearchText=collapsible+pet+travel+bowl",
+        "ebay_screenshot": "data/screenshots/demo_ebay.png (not generated in demo)",
+        "aliexpress_screenshot": "data/screenshots/demo_ali.png (not generated in demo)",
+        "aliexpress_choice_screenshot": "data/screenshots/demo_choice.png (not generated in demo)",
+        "aliexpress_variant_screenshot": "data/screenshots/demo_variant.png (not generated in demo)"
+      }
+    },
+    {
+      "product_name": "magnetic phone mount car dashboard holder",
+      "category": "Mobile Accessories",
+      "accepted": true,
+      "decision": "Recommended",
+      "decision_reason": "DEMO: meets profit, match and risk criteria (sample).",
+      "suggested_price": 19.9,
+      "ebay": {
+        "title": "Magnetic Car Phone Mount Dashboard Holder 360 Rotation Universal",
+        "url": "https://www.ebay.com/sch/i.html?_nkw=magnetic+car+phone+mount",
+        "price": 18.95,
+        "shipping_cost": 0.0,
+        "total_price": 18.95,
+        "number_sold": 140,
+        "recent_sold_listings": 140,
+        "active_listings": 320,
+        "estimated_competitors": 320,
+        "sell_through_rate": 43.8,
+        "sell_through_class": "Acceptable",
+        "average_sold_price": 18.0,
+        "seller_feedback": 5000,
+        "delivery_estimate": "3-5 business days"
+      },
+      "aliexpress": {
+        "title": "Universal Magnetic Car Phone Holder Dashboard Mount 360 Degree",
+        "url": "https://www.aliexpress.com/wholesale?SearchText=magnetic+car+phone+mount",
+        "choice_badge": true,
+        "selected_variant": "Black / Dashboard mount",
+        "variant_price": 3.1,
+        "shipping_cost": 0.0,
+        "landed_cost": 3.16,
+        "units_sold": 8000,
+        "rating": 4.7,
+        "review_count": 2100,
+        "store_rating": "97.5% positive",
+        "delivery_estimate": "10-15 days"
+      },
+      "match": {
+        "match_score": 90.0,
+        "classification": "Exact match",
+        "title_similarity": 85.0,
+        "image_similarity": 88.0,
+        "image_compared": true,
+        "specification_similarity": 82.0,
+        "dimensions_quantity_score": 100.0,
+        "matched_attributes": [
+          "quantity=1",
+          "material",
+          "capacity"
+        ],
+        "differences": [],
+        "exact_same_product": true
+      },
+      "profit": {
+        "ebay_selling_price": 18.95,
+        "landed_cost": 3.16,
+        "ebay_fee": 2.84,
+        "promoted_listing_cost": 0.57,
+        "payment_conversion_cost": 0.38,
+        "return_allowance": 0.95,
+        "miscellaneous_cost": 1.0,
+        "net_profit": 7.62,
+        "profit_margin": 40.2,
+        "roi": 240.0,
+        "is_profitable": true,
+        "estimated": true
+      },
+      "risk": {
+        "rejected": false,
+        "reasons": [],
+        "flags": [],
+        "trademark_risk": "Low",
+        "safety_risk": "Low",
+        "return_risk": "Low",
+        "shipping_risk": "Medium",
+        "other_concerns": [
+          "DEMO record – illustrative only"
+        ]
+      },
+      "opportunity": {
+        "total": 81.0,
+        "classification": "Strong opportunity"
+      },
+      "evidence": {
+        "research_date": "2026-07-24",
+        "ebay_url": "https://www.ebay.com/sch/i.html?_nkw=magnetic+car+phone+mount",
+        "aliexpress_url": "https://www.aliexpress.com/wholesale?SearchText=magnetic+car+phone+mount",
+        "ebay_screenshot": "data/screenshots/demo_ebay.png (not generated in demo)",
+        "aliexpress_screenshot": "data/screenshots/demo_ali.png (not generated in demo)",
+        "aliexpress_choice_screenshot": "data/screenshots/demo_choice.png (not generated in demo)",
+        "aliexpress_variant_screenshot": "data/screenshots/demo_variant.png (not generated in demo)"
+      }
+    },
+    {
+      "product_name": "silicone stretch lids reusable food covers set",
+      "category": "Kitchen Accessories",
+      "accepted": true,
+      "decision": "Recommended",
+      "decision_reason": "DEMO: meets profit, match and risk criteria (sample).",
+      "suggested_price": 22.57,
+      "ebay": {
+        "title": "Silicone Stretch Lids Set of 6 Reusable Food Bowl Covers BPA Free",
+        "url": "https://www.ebay.com/sch/i.html?_nkw=silicone+stretch+lids+set+of+6",
+        "price": 21.5,
+        "shipping_cost": 0.0,
+        "total_price": 21.5,
+        "number_sold": 95,
+        "recent_sold_listings": 95,
+        "active_listings": 150,
+        "estimated_competitors": 150,
+        "sell_through_rate": 63.3,
+        "sell_through_class": "Strong",
+        "average_sold_price": 20.75,
+        "seller_feedback": 5000,
+        "delivery_estimate": "3-5 business days"
+      },
+      "aliexpress": {
+        "title": "6PCS Silicone Stretch Lids Reusable Food Wrap Bowl Covers BPA Free",
+        "url": "https://www.aliexpress.com/wholesale?SearchText=silicone+stretch+lids+6pcs",
+        "choice_badge": true,
+        "selected_variant": "6 pcs set / transparent",
+        "variant_price": 4.4,
+        "shipping_cost": 0.0,
+        "landed_cost": 4.49,
+        "units_sold": 5000,
+        "rating": 4.9,
+        "review_count": 1400,
+        "store_rating": "97.5% positive",
+        "delivery_estimate": "10-15 days"
+      },
+      "match": {
+        "match_score": 95.0,
+        "classification": "Exact match",
+        "title_similarity": 90.0,
+        "image_similarity": 93.0,
+        "image_compared": true,
+        "specification_similarity": 87.0,
+        "dimensions_quantity_score": 100.0,
+        "matched_attributes": [
+          "quantity=1",
+          "material",
+          "capacity"
+        ],
+        "differences": [],
+        "exact_same_product": true
+      },
+      "profit": {
+        "ebay_selling_price": 21.5,
+        "landed_cost": 4.49,
+        "ebay_fee": 3.23,
+        "promoted_listing_cost": 0.65,
+        "payment_conversion_cost": 0.43,
+        "return_allowance": 1.07,
+        "miscellaneous_cost": 1.0,
+        "net_profit": 9.05,
+        "profit_margin": 42.1,
+        "roi": 200.2,
+        "is_profitable": true,
+        "estimated": true
+      },
+      "risk": {
+        "rejected": false,
+        "reasons": [],
+        "flags": [],
+        "trademark_risk": "Low",
+        "safety_risk": "Low",
+        "return_risk": "Low",
+        "shipping_risk": "Medium",
+        "other_concerns": [
+          "DEMO record – illustrative only"
+        ]
+      },
+      "opportunity": {
+        "total": 84.0,
+        "classification": "Strong opportunity"
+      },
+      "evidence": {
+        "research_date": "2026-07-24",
+        "ebay_url": "https://www.ebay.com/sch/i.html?_nkw=silicone+stretch+lids+set+of+6",
+        "aliexpress_url": "https://www.aliexpress.com/wholesale?SearchText=silicone+stretch+lids+6pcs",
+        "ebay_screenshot": "data/screenshots/demo_ebay.png (not generated in demo)",
+        "aliexpress_screenshot": "data/screenshots/demo_ali.png (not generated in demo)",
+        "aliexpress_choice_screenshot": "data/screenshots/demo_choice.png (not generated in demo)",
+        "aliexpress_variant_screenshot": "data/screenshots/demo_variant.png (not generated in demo)"
+      }
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+# =============================================================================
+# eBay ⇄ AliExpress Product Research — example configuration
+# -----------------------------------------------------------------------------
+# Copy this file to `config.yaml` and edit the values you care about. Any key
+# you omit falls back to a sensible built-in default, so a partial config is
+# perfectly valid.
+#
+#   PowerShell:  copy config.example.yaml config.yaml
+#   bash/zsh:    cp config.example.yaml config.yaml
+# =============================================================================
+
+research:
+  ebay_marketplace: "United States"          # eBay site to search
+  aliexpress_delivery_country: "United States"
+  category: "Any profitable category"        # or a single category name
+  results_required: 10                        # how many accepted products to return
+  minimum_ebay_price: 20                      # price band (lower bound)
+  maximum_ebay_price: 100                     # price band (upper bound)
+  minimum_monthly_sales: 0                    # 0 = no minimum
+  minimum_net_profit: 0                       # 0 = accept any positive profit
+  minimum_profit_margin: 0                    # 0 = include ALL positive-profit items
+  competition_preference: "low"              # low | medium | any
+  require_choice: true                        # only accept AliExpress Choice listings
+  require_exact_match: true                   # reject match score < 80
+  product_condition: "new"                   # new | any
+  sort_by: "opportunity_score"               # ranking key
+
+costs:
+  ebay_fee_percent: 15                        # final value fee (%)
+  promoted_listing_percent: 3                 # advertising allowance (%)
+  payment_conversion_percent: 2               # payment / FX conversion (%)
+  expected_return_rate_percent: 5             # return allowance (%)
+  miscellaneous_cost: 1                       # flat misc cost per item ($)
+  import_tax_percent: 0                       # optional import-tax estimate (%)
+
+browser:
+  headless: false                             # false = watch + manual login/CAPTCHA
+  save_screenshots: true
+  manual_login_allowed: true
+  request_delay_seconds: 3                    # polite delay between requests
+  maximum_pages_per_search: 5
+  profile_dir: "data/browser_profile"        # persistent profile (login reused)
+  navigation_timeout_seconds: 45
+
+filters:
+  exclude_branded_products: true
+  exclude_counterfeit_risk: true
+  exclude_restricted_products: true
+  exclude_fragile_products: true
+  exclude_medical_products: true
+  exclude_supplements: true
+  exclude_weapons: true
+  exclude_adult_products: true
+  exclude_hazardous_products: true
+  exclude_copyrighted_characters: true
+
+# ---------------------------------------------------------------------------
+# Advanced (optional) — all scoring formulas are configurable.
+# ---------------------------------------------------------------------------
+scoring:
+  opportunity_weights:      # opportunity score components (sum ≈ 100)
+    demand: 25
+    sell_through: 20
+    competition: 15
+    net_profit: 20
+    profit_margin: 10
+    supplier: 5
+    exact_match: 5
+  match_weights:            # product-match components (sum ≈ 100)
+    title: 20
+    image: 30
+    specification: 25
+    dimensions_quantity: 15
+    model_identifier: 10
+  demand_reference_sales: 100          # sales that map to a full demand score
+  competition_reference_listings: 500  # listings that map to zero competition score
+  net_profit_reference: 20             # $ net profit mapping to a full score
+  margin_reference_percent: 40         # % margin mapping to a full score
+
+# Category seeds used when category = "Any profitable category".
+categories:
+  - "Home and Garden"
+  - "Pet Supplies"
+  - "Automotive Accessories"
+  - "Mobile Accessories"
+  - "Tools"
+  - "Kitchen Accessories"
+  - "Travel Accessories"
+  - "Office Products"
+  - "Beauty Tools"
+  - "Fitness Accessories"
+  - "Outdoor Products"
+  - "Storage and Organization"
+
+output:
+  output_dir: "data/output"
+  screenshot_dir: "data/screenshots"
+  session_state_file: "data/output/session_state.json"
+
+logging:
+  level: "INFO"                # DEBUG | INFO | WARNING | ERROR
+  log_file: "data/output/research.log"

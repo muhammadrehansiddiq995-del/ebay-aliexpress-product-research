@@ -1,0 +1,37 @@
+# --- Python ---------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# --- Virtual environments -------------------------------------------------
+.venv/
+venv/
+env/
+
+# --- Secrets / local config -----------------------------------------------
+config.yaml
+.env
+*.local.yaml
+
+# --- Browser profile (contains your logged-in session) --------------------
+data/browser_profile/
+
+# --- Research outputs & evidence ------------------------------------------
+# Ignore generated contents but keep the folders (via .gitkeep).
+data/output/*
+data/screenshots/*
+!data/output/.gitkeep
+!data/screenshots/.gitkeep
+
+# --- OS / editor ----------------------------------------------------------
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# --- Build artifact -------------------------------------------------------
+ebay-aliexpress-product-research.zip

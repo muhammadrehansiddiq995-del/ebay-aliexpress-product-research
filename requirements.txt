@@ -1,0 +1,23 @@
+# eBay ⇄ AliExpress Product Research — Python dependencies
+# All packages are free and open source. No paid API, proxy or service required.
+# Python 3.11+ is required.
+
+# --- Core (required) --------------------------------------------------------
+PyYAML>=6.0            # config loading
+playwright>=1.40       # free browser automation (Chromium). Run: playwright install chromium
+
+# --- Text similarity (recommended) -----------------------------------------
+rapidfuzz>=3.5         # fast fuzzy string matching (falls back to stdlib difflib)
+
+# --- Image similarity (recommended) ----------------------------------------
+Pillow>=10.0           # image loading
+ImageHash>=4.3         # perceptual image hashing for product image comparison
+
+# --- Optional, free, local only --------------------------------------------
+# The skill runs fine WITHOUT these. Install only if you want richer image /
+# semantic matching and have the disk space. Everything below is free and runs
+# locally (no paid API).
+#
+# opencv-python-headless>=4.8   # advanced image processing
+# scikit-image>=0.22            # structural image similarity (SSIM)
+# sentence-transformers>=2.2    # local semantic title matching (large download)

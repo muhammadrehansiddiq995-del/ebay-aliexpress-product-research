@@ -1,0 +1,67 @@
+# =============================================================================
+# Example request — "Find five products between $25 and $60 on eBay"
+# -----------------------------------------------------------------------------
+# Run with:
+#   python scripts/main.py --config examples/example_request.yaml
+#
+# This mirrors the second example prompt in SKILL.md:
+#   - At least 100 recent sales where data is available
+#   - Low or medium competition
+#   - AliExpress Choice only
+#   - Minimum estimated net profit of $8
+#   - Exact product match (report flags anything below 90 for manual review)
+# =============================================================================
+
+research:
+  ebay_marketplace: "United States"
+  aliexpress_delivery_country: "United States"
+  category: "Any profitable category"
+  results_required: 5
+  minimum_ebay_price: 25
+  maximum_ebay_price: 60
+  minimum_monthly_sales: 100
+  minimum_net_profit: 8
+  minimum_profit_margin: 0        # include all positive-profit items, ranked
+  competition_preference: "low"
+  require_choice: true
+  require_exact_match: true
+  product_condition: "new"
+  sort_by: "opportunity_score"
+
+costs:
+  ebay_fee_percent: 15
+  promoted_listing_percent: 3
+  payment_conversion_percent: 2
+  expected_return_rate_percent: 5
+  miscellaneous_cost: 1
+  import_tax_percent: 0
+
+browser:
+  headless: false
+  save_screenshots: true
+  manual_login_allowed: true
+  request_delay_seconds: 3
+  maximum_pages_per_search: 5
+  profile_dir: "data/browser_profile"
+  navigation_timeout_seconds: 45
+
+filters:
+  exclude_branded_products: true
+  exclude_counterfeit_risk: true
+  exclude_restricted_products: true
+  exclude_fragile_products: true
+  exclude_medical_products: true
+  exclude_supplements: true
+  exclude_weapons: true
+  exclude_adult_products: true
+  exclude_hazardous_products: true
+  exclude_copyrighted_characters: true
+
+output:
+  output_dir: "data/output"
+  screenshot_dir: "data/screenshots"
+  session_state_file: "data/output/session_state.json"
+
+logging:
+  level: "INFO"
+  log_file: "data/output/research.log"
