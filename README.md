@@ -29,6 +29,28 @@ legal/trademark/safety/return risk — for **any** product category.
 
 ## Installation (Windows PowerShell)
 
+### Option A — one-command installer (recommended)
+
+From the project folder, run:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\install.ps1
+```
+
+`install.ps1` does everything for you: finds Python 3.11+, creates the `.venv`,
+installs the free dependencies, installs Chromium for Playwright, creates
+`config.yaml`, registers the folder as a Claude Code skill (so
+`/ebay-aliexpress-research` works), and runs the offline demo to confirm it all
+works. Useful switches:
+
+```powershell
+.\install.ps1 -RegisterSkill:$false   # don't register as a Claude Code skill
+.\install.ps1 -SkipBrowser            # skip Chromium download (use existing browser)
+.\install.ps1 -SkipDemo               # skip the final demo run
+```
+
+### Option B — manual steps
+
 ```powershell
 # 1. Clone / open the skill folder, then create a virtual environment
 python -m venv .venv
