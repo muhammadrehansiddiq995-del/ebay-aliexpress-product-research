@@ -104,6 +104,9 @@ class ResearchOrchestrator:
         self.min_margin = float(self.research_cfg.get("minimum_profit_margin", 0) or 0)
         self.require_exact = bool(self.research_cfg.get("require_exact_match", True))
         self.min_sales = int(self.research_cfg.get("minimum_monthly_sales", 0) or 0)
+        self.min_sell_through = float(
+            self.research_cfg.get("minimum_sell_through_rate", 0) or 0
+        )
 
         state_file = config.get("output", {}).get(
             "session_state_file", "data/output/session_state.json"
@@ -200,6 +203,23 @@ class ResearchOrchestrator:
                 accepted=False,
                 reason=(
                     f"Recent sales ({recent}) below minimum ({self.min_sales})."
+                ),
+            )
+
+        # Sell-through gate: skip markets below the configured sell-through rate
+        # when it can be measured (needs both active and recent-sold counts).
+        st = snapshot.sell_through_rate
+        if self.min_sell_through and st is not None and st < self.min_sell_through:
+            logger.info(
+                "Rejecting '%s': sell-through %.1f%% below minimum %.1f%%",
+                listing.title[:50], st, self.min_sell_through,
+            )
+            return self._build_record(
+                listing, snapshot, None, None, None, None, None,
+                accepted=False,
+                reason=(
+                    f"Sell-through {st:.1f}% below minimum "
+                    f"{self.min_sell_through:.1f}%."
                 ),
             )
 

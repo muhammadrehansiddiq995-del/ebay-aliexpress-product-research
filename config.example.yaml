@@ -19,6 +19,7 @@ research:
   minimum_monthly_sales: 0                    # 0 = no minimum
   minimum_net_profit: 0                       # 0 = accept any positive profit
   minimum_profit_margin: 0                    # 0 = include ALL positive-profit items
+  minimum_sell_through_rate: 20               # reject markets below this % (0 = off)
   competition_preference: "low"              # low | medium | any
   require_choice: true                        # only accept AliExpress Choice listings
   require_exact_match: true                   # reject match score < 80
